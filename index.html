@@ -2001,9 +2001,10 @@
             <i class="fas fa-envelope-open-text" style="font-size: 3rem; color: var(--gold);"></i>
             <h2 style="margin-top: var(--space-md);">Subscribe to Our Newsletter</h2>
             <p>Get weekly Urdu poetry, learning tips, and exclusive offers delivered to your inbox</p>
-            <form class="newsletter-form" id="newsletterForm">
-              <input type="email" id="newsletterEmail" placeholder="Enter your email address" required>
-              <button type="submit" class="btn btn-primary">Subscribe <i class="fas fa-paper-plane"></i></button>
+            <form class="newsletter-form" id="newsletterForm" style="flex-direction: column; align-items: stretch; gap: 10px;">
+              <input type="email" id="newsletterEmail" placeholder="Enter your email address" required style="width: 100%;">
+              <input type="tel" id="newsletterPhone" placeholder="Enter your phone number (e.g., +1234567890)" style="width: 100%; border: none; padding: 15px 25px; border-radius: 30px; font-family: var(--font-sans); outline: none;">
+              <button type="submit" class="btn btn-primary" id="newsletterBtn">Subscribe <i class="fas fa-paper-plane"></i></button>
             </form>
             <p id="newsletterMessage" style="margin-top: var(--space-md); font-size: 0.875rem;"></p>
           </div>
@@ -2696,7 +2697,13 @@
       </div>
     </div>
   </div>
-
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function(){
+      // Replace with your actual EmailJS Public Key
+      emailjs.init("pAsMnyiHrY-YbSdqV");
+    })();
+  </script>
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <script>
@@ -2983,21 +2990,70 @@
     }
 
     function setupForms() {
-      document.getElementById('newsletterForm')?.addEventListener('submit', function (e) {
+      document.getElementById('newsletterForm')?.addEventListener('submit', async function (e) {
         e.preventDefault();
         const email = document.getElementById('newsletterEmail').value;
+        const phone = document.getElementById('newsletterPhone')?.value || "Not Provided";
+        const msgBox = document.getElementById('newsletterMessage');
+        const btn = document.getElementById('newsletterBtn');
+        
         if (email) {
-          localStorage.setItem('newsletterEmail', email);
-          document.getElementById('newsletterMessage').innerHTML = '<i class="fas fa-check-circle"></i> Thanks for subscribing! Check your inbox.';
-          document.getElementById('newsletterMessage').style.color = 'var(--gold)';
-          this.reset();
+          btn.innerHTML = 'Subscribing... <i class="fas fa-spinner fa-spin"></i>';
+          btn.disabled = true;
+          
+          try {
+            // EmailJS Integration
+            // templateParams matches the variables in your EmailJS Template
+            const templateParams = {
+              user_email: email,
+              user_phone: phone,
+              message: "New Newsletter Subscriber"
+            };
+
+            await emailjs.send("service_wa2ux9k", "template_umxcjk6", templateParams);
+
+            msgBox.innerHTML = '<i class="fas fa-check-circle"></i> Thanks for subscribing! Invitation email sent.';
+            msgBox.style.color = 'var(--gold)';
+            this.reset();
+          } catch (err) {
+            msgBox.innerHTML = '<i class="fas fa-exclamation-circle"></i> Failed to send. Please check your EmailJS Keys.';
+            msgBox.style.color = '#ff6b6b';
+            console.error("EmailJS Error:", err);
+          } finally {
+            btn.innerHTML = 'Subscribe <i class="fas fa-paper-plane"></i>';
+            btn.disabled = false;
+          }
         }
       });
 
-      document.getElementById('contactForm')?.addEventListener('submit', function (e) {
+      document.getElementById('contactForm')?.addEventListener('submit', async function (e) {
         e.preventDefault();
-        alert('Thank you for your message! We will respond within 24 hours.');
-        this.reset();
+        const name = document.getElementById('contactName').value;
+        const email = document.getElementById('contactEmail').value;
+        const message = document.getElementById('contactMessage').value;
+        const btn = this.querySelector('button[type="submit"]');
+
+        btn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
+        btn.disabled = true;
+
+        try {
+          const templateParams = {
+            from_name: name,
+            reply_to: email,
+            message: message
+          };
+
+          await emailjs.send("service_wa2ux9k", "template_umxcjk6", templateParams);
+          
+          alert('Thank you for your message! An email receipt has been sent to you.');
+          this.reset();
+        } catch(err) {
+          console.error("EmailJS Error:", err);
+          alert('Failed to send inquiry. Please configure your EmailJS Keys.');
+        } finally {
+          btn.innerHTML = 'Send Message';
+          btn.disabled = false;
+        }
       });
 
       document.getElementById('landingForm')?.addEventListener('submit', function (e) {
