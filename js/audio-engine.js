@@ -196,28 +196,41 @@
       }
     }
 
-    speak(text, onEnd) {
+    speak(text, langHintOrCb, onEnd) {
+      let langHint = null;
+      let cb = onEnd;
+      if (typeof langHintOrCb === 'function') {
+        cb = langHintOrCb;
+      } else if (typeof langHintOrCb === 'string') {
+        langHint = langHintOrCb;
+      }
       this.playSFX('chime');
       if (!('speechSynthesis' in global)) {
-        if (onEnd) setTimeout(onEnd, 1400);
+        if (cb) setTimeout(cb, 1400);
         return false;
       }
       try {
         global.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         const voices = global.speechSynthesis.getVoices();
-        const preferred = voices.find(v => /ur|hi|en-IN/i.test(v.lang)) || voices[0];
+        let preferred = null;
+        if (langHint === 'ta') {
+          utter.lang = 'ta-IN';
+          preferred = voices.find(v => /^ta/i.test(v.lang)) || voices[0];
+        } else {
+          preferred = voices.find(v => /ur|hi|en-IN/i.test(v.lang)) || voices[0];
+        }
         if (preferred) utter.voice = preferred;
         utter.rate = 0.86;
         utter.pitch = 0.96;
-        if (onEnd) {
-          utter.onend = onEnd;
-          utter.onerror = onEnd;
+        if (cb) {
+          utter.onend = cb;
+          utter.onerror = cb;
         }
         global.speechSynthesis.speak(utter);
         return true;
       } catch (_) {
-        if (onEnd) setTimeout(onEnd, 1400);
+        if (cb) setTimeout(cb, 1400);
         return false;
       }
     }

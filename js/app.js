@@ -3,7 +3,7 @@
    ========================================================================== */
 
 (function (global) {
-  const { allCourses, blogPosts, poets, bookPages, urduLetters, wotdList, testimonials, heritageBooks } = global.RekhtaData;
+  const { allCourses, blogPosts, poets, mainPoetry, bookPages, urduLetters, wotdList, testimonials, heritageBooks } = global.RekhtaData;
 
   /* ------------------------------------------------------------------------
      Persisted State
@@ -26,7 +26,7 @@
 
   const state = {
     theme: store.get('theme', 'light'),
-    scriptMode: store.get('scriptMode', 'urdu'), // 'urdu' | 'tamil' | 'dual'
+    scriptMode: store.get('scriptMode', 'dual'), // 'dual' | 'tamil' | 'urdu'
     bookIndex: 0,
     bookOpen: false,
     xp: store.get('xp', 1250),
@@ -226,9 +226,54 @@
         <h3 style="color: var(--maroon); margin-bottom: 0.25rem;">${p.name}</h3>
         <div style="font-size: 0.82rem; font-weight: 600; color: var(--gold-dark); text-transform: uppercase; letter-spacing: 0.04em;">${p.title}</div>
         <p style="font-size: 0.9rem; color: var(--charcoal-light); margin-top: 0.75rem; font-style: italic;">"${p.roman}"</p>
+        <p class="tamil-script" style="font-size: 0.86rem; margin-top: 0.45rem;">${p.tamil}</p>
         <span style="display: inline-block; margin-top: 0.85rem; font-size: 0.82rem; color: var(--maroon); font-weight: 600;">Read &amp; Listen <i class="fas fa-arrow-right"></i></span>
       </article>
     `).join('');
+  }
+
+  function renderMainPoetry(poetFilter = 'all') {
+    const grid = document.getElementById('poetryAnthologyGrid');
+    if (!grid || !mainPoetry) return;
+    const list = poetFilter === 'all' ? mainPoetry : mainPoetry.filter(p => p.poet === poetFilter);
+    grid.innerHTML = list.map((item, idx) => `
+      <article class="poetry-card" data-aos="fade-up" data-aos-delay="${(idx % 3) * 60}">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <strong style="color: var(--maroon); font-family: var(--font-serif); font-size: 1.2rem;">${item.poet}</strong>
+          <span class="badge-pill">${item.emotion}</span>
+        </div>
+        <div class="urdu-script" lang="ur" style="font-size: 1.45rem; color: var(--maroon); text-align: right;">${item.urdu}</div>
+        <p style="font-family: var(--font-serif); font-size: 1.12rem; font-style: italic; color: var(--charcoal);">"${item.roman}"</p>
+        <div class="poetry-card-tamil" lang="ta">
+          <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--maroon); font-weight: 700; margin-bottom: 0.2rem;">தமிழ் உணர்வு மொழிபெயர்ப்பு</div>
+          ${item.tamil}
+        </div>
+        <p style="font-size: 0.88rem; color: var(--charcoal-light);">"${item.english}"</p>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: auto; padding-top: 0.5rem;">
+          <button class="btn btn-primary btn-small" onclick="speakPoetryItem(${item.id}, 'roman')">
+            <i class="fas fa-volume-up"></i> Urdu/Eng
+          </button>
+          <button class="btn btn-secondary btn-small" onclick="speakPoetryItem(${item.id}, 'ta')">
+            <i class="fas fa-heart"></i> Listen Tamil
+          </button>
+          <button class="btn btn-outline btn-small" onclick="openMushaira(${item.id - 1})" title="Fullscreen Mushaira">
+            <i class="fas fa-expand"></i>
+          </button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function speakPoetryItem(id, mode = 'roman') {
+    const item = mainPoetry.find(p => p.id === id);
+    if (!item) return;
+    if (mode === 'ta') {
+      global.RekhtaAudio.speak(item.tamil, 'ta');
+      toast(`Reciting ${item.poet} in Tamil`);
+    } else {
+      global.RekhtaAudio.speak(`${item.roman}. ${item.english}`);
+      toast(`Reciting ${item.poet}`);
+    }
   }
 
   function renderHeritageLibrary() {
@@ -286,9 +331,13 @@
     urduEl.textContent = page.urdu;
     if (romanEl) romanEl.textContent = page.roman;
     if (transEl) {
-      if (state.scriptMode === 'tamil') transEl.textContent = page.tamil;
-      else if (state.scriptMode === 'dual') transEl.textContent = `${page.english}  |  ${page.tamil}`;
-      else transEl.textContent = `"${page.english}"`;
+      if (state.scriptMode === 'tamil') {
+        transEl.innerHTML = `<span class="tamil-script" lang="ta">${page.tamil}</span>`;
+      } else if (state.scriptMode === 'dual') {
+        transEl.innerHTML = `<span class="tamil-script" lang="ta" style="display:block; margin-bottom:0.35rem;">${page.tamil}</span><span style="font-size:0.86rem; opacity:0.85;">"${page.english}"</span>`;
+      } else {
+        transEl.textContent = `"${page.english}"`;
+      }
     }
     if (counterEl) counterEl.textContent = `${state.bookIndex + 1} / ${bookPages.length}`;
   }
@@ -348,42 +397,24 @@
   /* ------------------------------------------------------------------------
      Mushaira Cinema Mode (Opt-In Fullscreen Poetic Experience)
      ------------------------------------------------------------------------ */
-  const mushairaVerses = [
-    {
-      poet: 'Mirza Ghalib',
-      urdu: 'دل ہی تو ہے نہ سنگ و خشت، درد سے بھر نہ آئے کیوں',
-      roman: 'Dil hi to hai na sang-o-khisht, dard se bhar na aaye kyun',
-      english: 'It is a human heart, not stone or brick—why should it not brim with aching?'
-    },
-    {
-      poet: 'Allama Iqbal',
-      urdu: 'خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے',
-      roman: 'Khudi ko kar buland itna ke har taqdeer se pehle',
-      english: 'Raise your selfhood so high that destiny itself seeks your consent.'
-    },
-    {
-      poet: 'Faiz Ahmed Faiz',
-      urdu: 'گلوں میں رنگ بھرے بادِ نو بہار چلے',
-      roman: 'Gulon mein rang bhare baad-e-nau-bahaar chale',
-      english: 'May the breeze of a new spring blow, filling every blossom with color.'
-    }
-  ];
   let mushairaIdx = 0;
 
   function renderMushairaSlide() {
-    const v = mushairaVerses[mushairaIdx];
+    const v = mainPoetry[mushairaIdx % mainPoetry.length];
     const elPoet = document.getElementById('mushairaPoet');
     const elUrdu = document.getElementById('mushairaUrdu');
     const elRoman = document.getElementById('mushairaRoman');
+    const elTamil = document.getElementById('mushairaTamil');
     const elEng = document.getElementById('mushairaEng');
-    if (elPoet) elPoet.textContent = v.poet;
+    if (elPoet) elPoet.textContent = `${v.poet} • ${v.emotion}`;
     if (elUrdu) elUrdu.textContent = v.urdu;
     if (elRoman) elRoman.textContent = v.roman;
+    if (elTamil) elTamil.textContent = v.tamil;
     if (elEng) elEng.textContent = `"${v.english}"`;
   }
 
   function openMushaira(startIdx = 0) {
-    mushairaIdx = startIdx % mushairaVerses.length;
+    mushairaIdx = ((startIdx % mainPoetry.length) + mainPoetry.length) % mainPoetry.length;
     const overlay = document.getElementById('mushairaOverlay');
     if (!overlay) return;
     renderMushairaSlide();
@@ -393,9 +424,9 @@
 
     clearInterval(state.mushairaTimer);
     state.mushairaTimer = setInterval(() => {
-      mushairaIdx = (mushairaIdx + 1) % mushairaVerses.length;
+      mushairaIdx = (mushairaIdx + 1) % mainPoetry.length;
       renderMushairaSlide();
-    }, 8500);
+    }, 9000);
   }
 
   function closeMushaira() {
@@ -561,10 +592,16 @@
         <div style="background: var(--cream-dark); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.25rem;">
           <div class="urdu-script" style="font-size: 1.65rem; color: var(--maroon);">${p.urdu}</div>
           <div style="font-family: var(--font-serif); font-size: 1.2rem; font-style: italic; margin-top: 0.4rem;">"${p.roman}"</div>
-          <div style="font-size: 0.92rem; color: var(--charcoal-light); margin-top: 0.4rem;">${p.english}</div>
-          <button class="btn btn-primary btn-small" style="margin-top: 1rem;" onclick="global.RekhtaAudio.speak('${p.roman.replace(/'/g, '')}. ${p.english.replace(/'/g, '')}')">
-            <i class="fas fa-volume-up"></i> Recite Couplet
-          </button>
+          <div class="tamil-script" lang="ta" style="margin-top: 0.6rem; font-size: 1rem;">${p.tamil}</div>
+          <div style="font-size: 0.9rem; color: var(--charcoal-light); margin-top: 0.45rem;">${p.english}</div>
+          <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap; margin-top: 1rem;">
+            <button class="btn btn-primary btn-small" onclick="global.RekhtaAudio.speak('${p.roman.replace(/'/g, '')}. ${p.english.replace(/'/g, '')}')">
+              <i class="fas fa-volume-up"></i> Recite Urdu/Eng
+            </button>
+            <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.speak('${p.tamil.replace(/'/g, '').replace(/"/g, '')}', 'ta')">
+              <i class="fas fa-heart"></i> Recite Tamil
+            </button>
+          </div>
         </div>
       </div>
     `;
@@ -1118,11 +1155,14 @@
     }
 
     applyTheme(state.theme);
+    const ind = document.getElementById('langIndicator');
+    if (ind) ind.textContent = state.scriptMode.toUpperCase().slice(0, 2);
 
     renderFeaturedCourses();
     renderAllCourses();
     renderBlogs();
     renderScholars();
+    renderMainPoetry();
     renderHeritageLibrary();
     renderTestimonials();
     renderBookPage();
@@ -1138,6 +1178,7 @@
     global.RekhtaFX.attachParticleCanvas('heroCanvas', { count: 40, color: '201, 164, 101' });
     global.RekhtaFX.attachParticleCanvas('cineParticlesGhalib', { count: 28, color: '223, 186, 120' });
     global.RekhtaFX.attachParticleCanvas('cineParticlesIqbal', { count: 28, color: '245, 224, 170' });
+    global.RekhtaFX.attachParticleCanvas('cineParticlesFaiz', { count: 28, color: '235, 198, 160' });
     global.RekhtaFX.initCursorAura();
     global.RekhtaFX.initWordReveals();
     global.RekhtaFX.renderKnowledgeGraphLines();
@@ -1152,7 +1193,14 @@
     // Course level filters
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        if (btn.dataset.poet !== undefined) {
+          document.querySelectorAll('.poet-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderMainPoetry(btn.dataset.poet);
+          global.RekhtaAudio.playSFX('click');
+          return;
+        }
+        document.querySelectorAll('.filter-btn:not(.poet-filter-btn)').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         renderAllCourses(btn.dataset.level);
         global.RekhtaAudio.playSFX('click');
@@ -1287,6 +1335,12 @@
   global.setQalamInk = color => qalamController && qalamController.setInk(color);
   global.openMushaira = openMushaira;
   global.closeMushaira = closeMushaira;
+  global.nextMushaira = () => {
+    mushairaIdx = (mushairaIdx + 1) % mainPoetry.length;
+    renderMushairaSlide();
+    global.RekhtaAudio.playSFX('flip');
+  };
+  global.speakPoetryItem = speakPoetryItem;
   global.simulateAIRecommendation = simulateAIRecommendation;
   global.generateLearningPath = generateLearningPath;
   global.simulateCompare = simulateCompare;

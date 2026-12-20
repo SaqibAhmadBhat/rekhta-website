@@ -264,6 +264,7 @@
       fallback: makePortraitFallback('Mirza Ghalib', 'MG'),
       urdu: 'ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے',
       roman: 'Hazaaron khwahishen aisi ke har khwahish pe dam nikle...',
+      tamil: 'உயிரையே உருக்கும் ஆயிரம் ஆசைகள் நெஞ்சில்... எத்தனையோ கனவுகள் நிறைவேறினாலும், ஏக்கம் மட்டும் இன்னும் தீரவில்லையே!',
       english: 'Thousands of desires, each so intense it could take my breath; many were fulfilled, yet too few.',
       bio: 'Undisputed master of the Urdu and Persian ghazal in 19th-century Delhi. Ghalib infused classical verse with existential questioning, paradox, and unforgettable grace.'
     },
@@ -275,6 +276,7 @@
       fallback: makePortraitFallback('Allama Iqbal', 'AI'),
       urdu: 'خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے',
       roman: 'Khudi ko kar buland itna ke har taqdeer se pehle...',
+      tamil: 'உன் ஆன்மாவை வானளாவ உயர்த்து — விதியை எழுதும் முன் இறைவனே உன்னிடம், "உன் விருப்பம் என்ன?" எனக் கேட்கட்டும்!',
       english: 'Elevate your Self so high that before every decree of fate, God Himself asks: What is your desire?',
       bio: 'Philosopher, barrister, and visionary poet whose concept of Khudi (selfhood) awakened generations toward courage, action, and spiritual transcendence.'
     },
@@ -286,6 +288,7 @@
       fallback: makePortraitFallback('Faiz Ahmed Faiz', 'FF'),
       urdu: 'مجھ سے پہلی سی محبت مرے محبوب نہ مانگ',
       roman: 'Mujh se pehli si mohabbat mere mehboob na maang...',
+      tamil: 'என் உயிரே, பழைய அந்த முதல் காதலை மீண்டும் என்னிடம் கேட்காதே... காதலை விடவும் ஆழமான துயரங்கள் இவ்வுலகில் உண்டே!',
       english: 'Do not ask me, my beloved, for that same first love again—for the world holds sorrows beyond love alone.',
       bio: 'Lenin Peace Prize laureate who transformed romantic Urdu imagery into luminous poetry of dignity, justice, and human solidarity.'
     },
@@ -297,8 +300,84 @@
       fallback: makePortraitFallback('Mir Taqi Mir', 'MM'),
       urdu: 'پتّا پتّا بوٹا بوٹا حال ہمارا جانے ہے',
       roman: 'Patta patta boota boota haal hamara jaane hai...',
+      tamil: 'தோட்டத்தின் ஒவ்வொரு இலையும் மலரும் என் இதயத்தின் வலியை அறியும்... அந்த ஒரு மலர் அறியாமல் போகலாம், ஆனால் வனம் முழுதும் என் காதலை அறியுமே!',
       english: 'Every leaf and every sprig knows the state of my heart; only the beloved remains unaware.',
       bio: 'Revered as Khuda-e-Sukhan (God of Poetry), Mir set the emotional benchmark of simplicity and aching tenderness in the classical Urdu ghazal.'
+    }
+  ];
+
+  const mainPoetry = [
+    {
+      id: 1,
+      poet: 'Mirza Ghalib',
+      emotion: 'Longing (ஏக்கம்)',
+      urdu: 'ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے',
+      roman: 'Hazaaron khwahishen aisi ke har khwahish pe dam nikle — bahut nikle mere armaan lekin phir bhi kam nikle',
+      tamil: 'உயிரையே உருக்கும் ஆயிரம் ஆசைகள் நெஞ்சில்... எத்தனையோ கனவுகள் நிறைவேறினாலும், ஏக்கம் மட்டும் இன்னும் தீரவில்லையே!',
+      english: 'Thousands of desires, each worth dying for—many of my longings came true, yet far too few.'
+    },
+    {
+      id: 2,
+      poet: 'Mirza Ghalib',
+      emotion: 'Vulnerability (நெஞ்சுருக்கம்)',
+      urdu: 'دل ہی تو ہے نہ سنگ و خشت، درد سے بھر نہ آئے کیوں',
+      roman: 'Dil hi to hai na sang-o-khisht, dard se bhar na aaye kyun',
+      tamil: 'இது கல்லோ செங்கல்லோ அல்லவே, துடிக்கும் இதயம்தானே... வலியால் ஏன் கண்கள் கலங்கித் ததும்பக் கூடாது?',
+      english: 'It is only a human heart, not stone or brick—why should it not brim with sorrow?'
+    },
+    {
+      id: 3,
+      poet: 'Allama Iqbal',
+      emotion: 'Selfhood & Courage (ஆன்ம எழுச்சி)',
+      urdu: 'خودی کو کر بلند اتنا کہ ہر تقدیر سے پہلے',
+      roman: 'Khudi ko kar buland itna ke har taqdeer se pehle — Khuda bande se khud pooche bata teri raza kya hai',
+      tamil: 'உன் ஆன்மாவை வானளாவ உயர்த்து — விதியை எழுதும் முன் இறைவனே உன்னிடம், "உன் விருப்பம் என்ன?" எனக் கேட்கட்டும்!',
+      english: 'Elevate your selfhood so high that before every decree, Providence itself asks: What is your desire?'
+    },
+    {
+      id: 4,
+      poet: 'Allama Iqbal',
+      emotion: 'Wonder & Quest (வானுயர் தேடல்)',
+      urdu: 'ستاروں سے آگے جہاں اور بھی ہیں',
+      roman: 'Sitaaron se aage jahaan aur bhi hain — abhi ishq ke imtihaan aur bhi hain',
+      tamil: 'நட்சத்திரங்களுக்கு அப்பாலும் இன்னும் புதிய உலகங்கள் காத்திருக்கின்றன... அன்பிற்கும் ஆன்மாவிற்கும் இன்னும் பல பரீட்சைகள் உண்டு!',
+      english: 'Beyond the stars, there are still more worlds; love still has many trials ahead.'
+    },
+    {
+      id: 5,
+      poet: 'Faiz Ahmed Faiz',
+      emotion: 'Love & Humanity (காதலும் மனிதாபிமானமும்)',
+      urdu: 'مجھ سے پہلی سی محبت مرے محبوب نہ مانگ',
+      roman: 'Mujh se pehli si mohabbat mere mehboob na maang — aur bhi dukh hain zamaane mein mohabbat ke siwa',
+      tamil: 'என் உயிரே, பழைய அந்த முதல் காதலை மீண்டும் என்னிடம் கேட்காதே... காதலை விடவும் ஆழமான துயரங்கள் இவ்வுலகில் உண்டே!',
+      english: 'Do not ask me, my beloved, for that same first love again—there are sorrows in this world beyond love alone.'
+    },
+    {
+      id: 6,
+      poet: 'Faiz Ahmed Faiz',
+      emotion: 'Hope & Awakening (நம்பிக்கை)',
+      urdu: 'گلوں میں رنگ بھرے بادِ نو بہار چلے',
+      roman: 'Gulon mein rang bhare baad-e-nau-bahaar chale — chale bhi aao ke gulshan ka kaarobaar chale',
+      tamil: 'பூக்களில் வண்ணம் நிறைக்கும் வசந்தக் காற்றே வீசு... நீயும் வந்து சேர், அப்போதுதான் வாழ்வின் பூந்தோட்டம் மீண்டும் மலரும்!',
+      english: 'May the breeze of a new spring fill every blossom with color—come, so the garden of life may bloom again.'
+    },
+    {
+      id: 7,
+      poet: 'Mir Taqi Mir',
+      emotion: 'Tenderness (மென்மை)',
+      urdu: 'پتّا پتّا بوٹا بوٹا حال ہمارا جانے ہے',
+      roman: 'Patta patta boota boota haal hamara jaane hai — jaane na jaane gul hi na jaane baagh to saara jaane hai',
+      tamil: 'தோட்டத்தின் ஒவ்வொரு இலையும் மலரும் என் இதயத்தின் வலியை அறியும்... அந்த ஒரு மலர் அறியாமல் போகலாம், ஆனால் வனம் முழுதும் என் காதலை அறியுமே!',
+      english: 'Every leaf and every sprig knows the state of my heart; whether the rose knows or not, the entire garden knows.'
+    },
+    {
+      id: 8,
+      poet: 'Jaun Elia',
+      emotion: 'Bittersweet Solitude (தனிமை)',
+      urdu: 'میں بھی بہت عجیب ہوں اتنا عجیب ہوں کہ بس',
+      roman: 'Main bhi bahut ajeeb hoon itna ajeeb hoon ke bas — khud ko tabah kar liya aur malaal bhi nahin',
+      tamil: 'நானும் ஒரு விசித்திரமானவன் தான்... என்னையே முழுதாய் உடைத்துக் கொண்டேன், ஆனாலும் ஒரு துளி வருத்தம் கூட இல்லையே!',
+      english: 'I too am strange—so strangely made that I unraveled myself completely, and felt not a trace of regret.'
     }
   ];
 
@@ -308,28 +387,28 @@
       urdu: 'ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے',
       roman: 'Hazaaron khwahishen aisi ke har khwahish pe dam nikle...',
       english: 'Thousands of desires, each worth dying for...',
-      tamil: 'ஆயிரம் ஆசைகள், ஒவ்வொன்றும் உயிரை வாங்கும்...'
+      tamil: 'உயிரையே உருக்கும் ஆயிரம் ஆசைகள் நெஞ்சில்... ஏக்கம் மட்டும் இன்னும் தீரவில்லையே!'
     },
     {
       poet: 'Allama Iqbal',
       urdu: 'ستاروں سے آگے جہاں اور بھی ہیں',
       roman: 'Sitaaron se aage jahaan aur bhi hain...',
       english: 'Beyond the stars, there are still more worlds to discover...',
-      tamil: 'நட்சத்திரங்களுக்கு அப்பாலும் இன்னும் உலகங்கள் உள்ளன...'
+      tamil: 'நட்சத்திரங்களுக்கு அப்பாலும் இன்னும் புதிய உலகங்கள் காத்திருக்கின்றன...'
     },
     {
       poet: 'Faiz Ahmed Faiz',
       urdu: 'بول کہ لب آزاد ہیں تیرے',
       roman: 'Bol ke lab azaad hain tere, bol zabaan ab tak teri hai...',
       english: 'Speak, for your lips are free; speak, for your voice is still yours.',
-      tamil: 'பேசு, உன் உதடுகள் சுதந்திரமானவை...'
+      tamil: 'பேசு, உன் உதடுகள் சுதந்திரமானவை; உன் குரல் இன்னும் உனக்குச் சொந்தமானதே!'
     },
     {
       poet: 'Mir Taqi Mir',
       urdu: 'ابتدائے عشق ہے روتا ہے کیا',
       roman: 'Ibtida-e-ishq hai rota hai kya, aage aage dekhiye hota hai kya...',
       english: 'This is merely the beginning of love—wait and see what unfolds.',
-      tamil: 'இது காதலின் தொடக்கம் மட்டுமே...'
+      tamil: 'இது காதலின் தொடக்கம் மட்டுமே... இனி என்னென்ன நிகழுமோ, பொறுத்திருந்து பார்!'
     }
   ];
 
@@ -377,6 +456,7 @@
     allCourses,
     blogPosts,
     poets,
+    mainPoetry,
     bookPages,
     urduLetters,
     wotdList,

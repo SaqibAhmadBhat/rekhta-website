@@ -34,6 +34,7 @@
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-urdu: 'Noto Nastaliq Urdu', 'Gulzar', serif;
+  --font-tamil: 'Noto Sans Tamil', 'Inter', sans-serif;
 
   /* Spacing Scale */
   --space-xs: 0.5rem;
@@ -165,6 +166,57 @@ h4 { font-size: clamp(1.05rem, 2vw, 1.3rem); }
   direction: rtl;
   line-height: 2.1;
   font-weight: 400;
+}
+
+.tamil-script {
+  font-family: var(--font-tamil);
+  line-height: 1.75;
+  color: var(--maroon);
+  font-weight: 500;
+}
+
+.cine-tamil {
+  font-family: var(--font-tamil);
+  margin-top: 0.65rem;
+  color: #F6DFB1;
+  font-size: clamp(1rem, 1.8vw, 1.28rem);
+  line-height: 1.75;
+}
+
+.poetry-anthology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: var(--space-lg);
+}
+
+.poetry-card {
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+.poetry-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--maroon);
+}
+
+.poetry-card-tamil {
+  background: var(--cream-dark);
+  border-left: 3px solid var(--maroon);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  font-family: var(--font-tamil);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  color: var(--charcoal);
 }
 
 .lead-text {

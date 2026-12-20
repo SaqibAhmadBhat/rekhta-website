@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rekhta-learning-v2';
+const CACHE_NAME = 'rekhta-learning-v3';
 const CORE_ASSETS = [
   './',
   './index.html',

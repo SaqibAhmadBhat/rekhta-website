@@ -20,7 +20,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Noto+Sans+Tamil:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
@@ -171,16 +171,20 @@
 
           <div class="hero-manuscript" data-aos="fade-left" data-aos-delay="120">
             <div class="manuscript-arch"><i class="fas fa-feather-alt"></i></div>
-            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-dark); margin-bottom: 0.4rem;">Couplet of the Moment</div>
+            <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold-dark); margin-bottom: 0.4rem;">Couplet of the Moment • Urdu &amp; தமிழ்</div>
             <div class="manuscript-urdu" lang="ur">ہزاروں خواہشیں ایسی کہ ہر خواہش پہ دم نکلے</div>
             <div class="manuscript-roman">"Hazaaron khwahishen aisi ke har khwahish pe dam nikle..."</div>
+            <div class="tamil-script" lang="ta" style="font-size: 0.96rem; margin: 0.45rem 0;">உயிரையே உருக்கும் ஆயிரம் ஆசைகள் நெஞ்சில்... எத்தனையோ கனவுகள் நிறைவேறினாலும், ஏக்கம் மட்டும் இன்னும் தீரவில்லையே!</div>
             <div class="manuscript-trans">— Mirza Ghalib (1797–1869) • Thousands of desires, each worth dying for</div>
             <div class="manuscript-actions">
               <button class="btn btn-primary btn-small" onclick="global.RekhtaAudio.speak('Hazaaron khwahishen aisi ke har khwahish pe dam nikle. Thousands of desires, each worth dying for.'); global.RekhtaAudio.startAmbient();">
-                <i class="fas fa-volume-up"></i> Listen &amp; Feel
+                <i class="fas fa-volume-up"></i> Urdu / Eng
               </button>
-              <button class="btn btn-outline btn-small" onclick="document.getElementById('qalamStudioSection').scrollIntoView({behavior:'smooth'})">
-                <i class="fas fa-pen-nib"></i> Try Qalam Studio
+              <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.speak('உயிரையே உருக்கும் ஆயிரம் ஆசைகள் நெஞ்சில், எத்தனையோ கனவுகள் நிறைவேறினாலும் ஏக்கம் மட்டும் இன்னும் தீரவில்லையே', 'ta'); global.RekhtaAudio.startAmbient();">
+                <i class="fas fa-heart"></i> Listen Tamil
+              </button>
+              <button class="btn btn-outline btn-small" onclick="document.getElementById('poetryAnthologySection').scrollIntoView({behavior:'smooth'})">
+                <i class="fas fa-book-open"></i> Main Poetry
               </button>
             </div>
           </div>
@@ -260,12 +264,16 @@
             <span class="cine-word">na</span>
             <span class="cine-word">sang-o-khisht...</span>
           </div>
+          <div class="cine-tamil" lang="ta">இது கல்லோ செங்கல்லோ அல்லவே, துடிக்கும் இதயம்தானே... வலியால் ஏன் கண்கள் கலங்கித் ததும்பக் கூடாது?</div>
           <p class="cine-translation">"It is only a human heart, not stone or brick—why should it not brim with sorrow?"</p>
           <div class="cine-controls">
             <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.setMood('ghazal'); global.RekhtaAudio.startAmbient(); global.RekhtaAudio.speak('Dil hi to hai, na sang-o-khisht, dard se bhar na aaye kyun.');">
               <i class="fas fa-play"></i> Play Ghazal Ambience
             </button>
-            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira(0)">
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="global.RekhtaAudio.speak('இது கல்லோ செங்கல்லோ அல்லவே, துடிக்கும் இதயம்தானே, வலியால் ஏன் கண்கள் கலங்கித் ததும்பக் கூடாது', 'ta');">
+              <i class="fas fa-heart"></i> Listen Tamil
+            </button>
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira(1)">
               <i class="fas fa-expand"></i> Fullscreen Mushaira
             </button>
           </div>
@@ -288,12 +296,48 @@
             <span class="cine-word">buland</span>
             <span class="cine-word">itna...</span>
           </div>
+          <div class="cine-tamil" lang="ta">உன் ஆன்மாவை வானளாவ உயர்த்து — விதியை எழுதும் முன் இறைவனே உன்னிடம், "உன் விருப்பம் என்ன?" எனக் கேட்கட்டும்!</div>
           <p class="cine-translation">"Elevate your selfhood so high that before every decree, Providence itself asks your desire."</p>
           <div class="cine-controls">
             <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.setMood('khudi'); global.RekhtaAudio.startAmbient(); global.RekhtaAudio.speak('Khudi ko kar buland itna ke har taqdeer se pehle.');">
               <i class="fas fa-play"></i> Play Khudi Resonance
             </button>
-            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira(1)">
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="global.RekhtaAudio.speak('உன் ஆன்மாவை வானளாவ உயர்த்து, விதியை எழுதும் முன் இறைவனே உன்னிடம் உன் விருப்பம் என்ன எனக் கேட்கட்டும்', 'ta');">
+              <i class="fas fa-heart"></i> Listen Tamil
+            </button>
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira(2)">
+              <i class="fas fa-expand"></i> Fullscreen Mushaira
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cinematic Poetry Scene 3: Faiz Ahmed Faiz -->
+      <section class="cine-scene" id="cineFaiz">
+        <div class="cine-bg" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1800&q=80');"></div>
+        <div class="cine-vignette"></div>
+        <canvas id="cineParticlesFaiz" class="cine-particles" aria-hidden="true"></canvas>
+        <div class="cine-inner">
+          <span class="cine-poet-tag">Faiz Ahmed Faiz • Love &amp; Awakening</span>
+          <div class="cine-urdu" lang="ur">گلوں میں رنگ بھرے بادِ نو بہار چلے</div>
+          <div class="cine-text">
+            <span class="cine-word">Gulon</span>
+            <span class="cine-word">mein</span>
+            <span class="cine-word">rang</span>
+            <span class="cine-word">bhare</span>
+            <span class="cine-word">baad-e-nau-bahaar</span>
+            <span class="cine-word">chale...</span>
+          </div>
+          <div class="cine-tamil" lang="ta">பூக்களில் வண்ணம் நிறைக்கும் வசந்தக் காற்றே வீசு... நீயும் வந்து சேர், அப்போதுதான் வாழ்வின் பூந்தோட்டம் மீண்டும் மலரும்!</div>
+          <p class="cine-translation">"May the breeze of a new spring fill every blossom with color—come, so the garden of life may bloom again."</p>
+          <div class="cine-controls">
+            <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.setMood('sukoon'); global.RekhtaAudio.startAmbient(); global.RekhtaAudio.speak('Gulon mein rang bhare baad-e-nau-bahaar chale, chale bhi aao ke gulshan ka kaarobaar chale.');">
+              <i class="fas fa-play"></i> Play Sukoon Resonance
+            </button>
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="global.RekhtaAudio.speak('பூக்களில் வண்ணம் நிறைக்கும் வசந்தக் காற்றே வீசு, நீயும் வந்து சேர், அப்போதுதான் வாழ்வின் பூந்தோட்டம் மீண்டும் மலரும்', 'ta');">
+              <i class="fas fa-heart"></i> Listen Tamil
+            </button>
+            <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira(5)">
               <i class="fas fa-expand"></i> Fullscreen Mushaira
             </button>
           </div>
@@ -386,9 +430,31 @@
           <div class="section-header">
             <span class="hero-badge">The Masters</span>
             <h2 class="motif-underline" style="margin-top: 0.65rem;">Legends of Urdu Literature</h2>
-            <p>Click any master to open their story, authentic couplets, and voice recitation.</p>
+            <p>Click any master to open their story, authentic couplets, Tamil emotional translations, and voice recitation.</p>
           </div>
           <div class="scholar-grid" id="scholarGrid"></div>
+        </div>
+      </section>
+
+      <!-- Main Poetry & Emotional Tamil Translations Anthology -->
+      <section id="poetryAnthologySection" style="background: var(--cream-dark);">
+        <div class="container">
+          <div class="section-header">
+            <span class="hero-badge"><i class="fas fa-heart"></i> Urdu &amp; தமிழ் Anthology</span>
+            <h2 class="motif-underline" style="margin-top: 0.65rem;">Main Poetry with Emotional Tamil Translations</h2>
+            <p>Iconic couplets from classical and modern Urdu masters rendered with soulful Tamil translations (<span class="tamil-script" lang="ta">தமிழ் உணர்வு மொழிபெயர்ப்பு</span>) and voice recitation.</p>
+          </div>
+
+          <div class="filter-pills">
+            <button class="filter-btn poet-filter-btn active" data-poet="all">All Masters</button>
+            <button class="filter-btn poet-filter-btn" data-poet="Mirza Ghalib">Mirza Ghalib</button>
+            <button class="filter-btn poet-filter-btn" data-poet="Allama Iqbal">Allama Iqbal</button>
+            <button class="filter-btn poet-filter-btn" data-poet="Faiz Ahmed Faiz">Faiz Ahmed Faiz</button>
+            <button class="filter-btn poet-filter-btn" data-poet="Mir Taqi Mir">Mir Taqi Mir</button>
+            <button class="filter-btn poet-filter-btn" data-poet="Jaun Elia">Jaun Elia</button>
+          </div>
+
+          <div id="poetryAnthologyGrid" class="poetry-anthology-grid"></div>
         </div>
       </section>
 
@@ -992,13 +1058,17 @@
     <button class="mushaira-close" onclick="closeMushaira()"><i class="fas fa-times"></i> Exit Mushaira (Esc)</button>
     <span class="cine-poet-tag" id="mushairaPoet">Mirza Ghalib</span>
     <div class="cine-urdu urdu-script" id="mushairaUrdu" lang="ur"></div>
-    <div style="font-family: var(--font-serif); font-size: clamp(1.4rem, 3vw, 2.3rem); color: #DFBA78; max-width: 820px; margin: 0.75rem 0;" id="mushairaRoman"></div>
-    <p style="color: rgba(246, 234, 210, 0.8); max-width: 660px; font-style: italic;" id="mushairaEng"></p>
-    <div style="display: flex; gap: 0.75rem; margin-top: 1.75rem; flex-wrap: wrap; justify-content: center;">
+    <div style="font-family: var(--font-serif); font-size: clamp(1.35rem, 2.8vw, 2.15rem); color: #DFBA78; max-width: 820px; margin: 0.6rem 0;" id="mushairaRoman"></div>
+    <div class="cine-tamil" id="mushairaTamil" lang="ta" style="max-width: 740px; margin: 0.5rem 0;"></div>
+    <p style="color: rgba(246, 234, 210, 0.78); max-width: 660px; font-style: italic; margin-top: 0.35rem;" id="mushairaEng"></p>
+    <div style="display: flex; gap: 0.75rem; margin-top: 1.65rem; flex-wrap: wrap; justify-content: center;">
       <button class="btn btn-secondary btn-small" onclick="global.RekhtaAudio.speak(document.getElementById('mushairaRoman').textContent + '. ' + document.getElementById('mushairaEng').textContent)">
-        <i class="fas fa-volume-up"></i> Recite Verse
+        <i class="fas fa-volume-up"></i> Recite Urdu/Eng
       </button>
-      <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="openMushaira((Math.floor(Math.random()*3)+1))">
+      <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="global.RekhtaAudio.speak(document.getElementById('mushairaTamil').textContent, 'ta')">
+        <i class="fas fa-heart"></i> Recite Tamil
+      </button>
+      <button class="btn btn-outline btn-small" style="border-color: #DFBA78; color: #DFBA78;" onclick="nextMushaira()">
         <i class="fas fa-forward"></i> Next Couplet
       </button>
     </div>
