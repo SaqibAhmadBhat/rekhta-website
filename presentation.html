@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekhta Learning — Interactive Project Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #120E0C;
+      --surface: #1D1714;
+      --maroon: #8B2C2D;
+      --gold: #DFBA78;
+      --cream: #F8F1E3;
+      --muted: #B6AA99;
+      --border: rgba(223, 186, 120, 0.25);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 80% 15%, rgba(139, 44, 45, 0.22), transparent 50%), var(--bg);
+      color: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 14, 12, 0.9);
+      backdrop-filter: blur(10px);
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .top-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.2s ease;
+    }
+    .pill-btn:hover, .pill-btn.primary {
+      background: var(--gold);
+      color: #1A1412;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .deck-progress {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+    .deck-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--maroon), var(--gold));
+      width: 10%;
+      transition: width 0.35s ease;
+    }
+    .stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1040px;
+      background: linear-gradient(160deg, rgba(35, 28, 24, 0.94), rgba(20, 16, 14, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(1.5rem, 4vw, 3.25rem);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      animation: slideIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .slide.active { display: block; }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .kicker {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.18;
+      color: var(--cream);
+    }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); margin-bottom: 1rem; }
+    .urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      color: var(--gold);
+      font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+      line-height: 2.2;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.25rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem;
+    }
+    .box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+    }
+    .box p, li {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    ul.clean {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+    ul.clean li i { color: var(--gold); margin-right: 0.5rem; }
+    .code-block {
+      background: #0B0908;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.86rem;
+      color: #EBD8B5;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 1rem;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: rgba(18, 14, 12, 0.92);
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .dots {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(223, 186, 120, 0.25);
+      border: none;
+      cursor: pointer;
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.25);
+    }
+    .notes-bar {
+      display: none;
+      background: #1B1512;
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      font-size: 0.9rem;
+      color: #DFC9A3;
+    }
+    .notes-bar.open { display: block; }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <a href="index.html" class="brand"><i class="fas fa-feather-alt"></i> Rekhta Learning Deck</a>
+    <div class="top-actions">
+      <button class="pill-btn" onclick="toggleNotes()"><i class="fas fa-sticky-note"></i> Speaker Notes (S)</button>
+      <button class="pill-btn" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> Fullscreen (F)</button>
+      <a href="index.html" class="pill-btn primary"><i class="fas fa-globe"></i> Open Live Site</a>
+    </div>
+  </header>
+  <div class="deck-progress"><div class="deck-progress-fill" id="progressFill"></div></div>
+
+  <main class="stage">
+    <!-- Slide 1 -->
+    <section class="slide active" data-note="Welcome the audience. Introduce Rekhta Learning as an emotional, sensory digital sanctuary for Urdu language, Nastaliq calligraphy, and classical poetry built for CCW332.">
+      <span class="kicker">CCW332 Showcase • Interactive EdTech Platform</span>
+      <div class="urdu" lang="ur">اُردو صرف زبان نہیں، ایک احساس ہے</div>
+      <h1>Rekhta Learning: <span style="color: var(--gold);">Where Heritage Meets Modern Web Tech</span></h1>
+      <p style="color: var(--muted); margin-top: 1rem; font-size: 1.08rem; max-width: 68ch;">
+        An atmospheric digital academy combining procedural Web Audio Raag soundscapes, interactive Nastaliq calligraphy,
+        and scholar-led storytelling.
+      </p>
+      <div class="grid-3" style="margin-top: 2rem;">
+        <div class="box"><h3>Author</h3><p>Saqib Ahmad Bhat</p></div>
+        <div class="box"><h3>Architecture</h3><p>Modular Static SPA + PWA</p></div>
+        <div class="box"><h3>Deployment</h3><p>GitHub Pages (Live HTTPS)</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-note="Explain why traditional language platforms fail Urdu learners: they treat Urdu as rote vocabulary rather than emotional poetry and calligraphic rhythm.">
+      <span class="kicker">01 • Vision &amp; Problem Statement</span>
+      <h2>Why Reimagine Urdu Learning Online?</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>The Gap in Conventional EdTech</h3>
+          <ul class="clean">
+            <li><i class="fas fa-times-circle"></i> Flat flashcards ignore emotional cadence</li>
+            <li><i class="fas fa-times-circle"></i> Generic system fonts fail Nastaliq calligraphy</li>
+            <li><i class="fas fa-times-circle"></i> No live acoustic atmosphere or recitation flow</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>The Rekhta Experience</h3>
+          <ul class="clean">
+            <li><i class="fas fa-check-circle"></i> Authentic <em>Noto Nastaliq Urdu</em> manuscript layout</li>
+            <li><i class="fas fa-check-circle"></i> Procedural Web Audio tanpura &amp; speech synthesis</li>
+            <li><i class="fas fa-check-circle"></i> Hands-on Qalam tracing canvas &amp; 3D Diwan book</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-note="Highlight the emotional design language: Mughal Manuscript meets Editorial Cinema, with a consistent Shab-e-Ghazal dark theme.">
+      <span class="kicker">02 • Emotional &amp; Aesthetic Design</span>
+      <h2>Mughal Manuscript Meets Modern Cinema</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Dual Mood Themes</h3>
+          <p>Warm parchment ivory for daytime study and <em>Shab-e-Ghazal</em> midnight velvet for evening poetry immersion.</p>
+        </div>
+        <div class="box">
+          <h3>Mushaira Cinema Mode</h3>
+          <p>Opt-in fullscreen couplet theatre with word reveals, voice recitation, and uninterrupted contemplative space.</p>
+        </div>
+        <div class="box">
+          <h3>Multi-Script Empathy</h3>
+          <p>Seamless switching between Nastaliq Urdu, Roman transliteration, English meaning, and Tamil cultural bridges.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-note="Walk through the clean modular file layout that replaced the initial 4,074-line monolith.">
+      <span class="kicker">03 • Clean Modular Architecture</span>
+      <h2>From Monolith to Modular Engineering</h2>
+      <div class="code-block">rekhta-website/
+├── index.html             # Semantic SPA shell, accessibility &amp; SEO
+├── presentation.html      # Interactive slide deck (this presentation)
+├── manifest.webmanifest   # PWA installability metadata
+├── sw.js                  # Service Worker offline-first caching
+├── css/
+│   └── styles.css         # Design tokens, dark mode, responsive grid
+└── js/
+    ├── data.js            # Courses, poets, Nastaliq letters &amp; bespoke SVG art
+    ├── audio-engine.js    # Procedural Web Audio synthesizer &amp; Web Speech
+    ├── visual-fx.js       # Canvas particle physics, SVG graph &amp; Qalam pad
+    └── app.js             # Router, state persistence, quiz &amp; PNG certificates</div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-note="Demonstrate the Web Audio API synthesizer. Zero MP3s required—synthesized harmonics respond to mood.">
+      <span class="kicker">04 • Advanced Tech: Web Audio Engine</span>
+      <h2>Procedural Raag Soundscapes &amp; Voice</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>Synthesized Harmonics</h3>
+          <p>Multi-oscillator drone (Sa–Pa–Sa) sculpted through a low-pass filter with an 8-second breathing LFO—zero external audio files needed.</p>
+          <ul class="clean">
+            <li><i class="fas fa-music"></i> <strong>Ghazal Mood:</strong> Contemplative D-minor resonance</li>
+            <li><i class="fas fa-sun"></i> <strong>Khudi Mood:</strong> Uplifting E-major fifths</li>
+            <li><i class="fas fa-spa"></i> <strong>Sukoon Mood:</strong> Deep meditative tanpura</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Tactile SFX &amp; Recitation</h3>
+          <p>Filtered noise envelopes recreate parchment page turns in the 3D Diwan-e-Khas book, paired with Web Speech API recitation for every verse and alphabet letter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-note="Explain Canvas particle physics and the velocity-sensitive Nastaliq Qalam pad.">
+      <span class="kicker">05 • Advanced Tech: Canvas &amp; SVG Physics</span>
+      <h2>Interactive Particle Embers &amp; Qalam Studio</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>GPU-Friendly Particle Canvas</h3>
+          <p>High-DPI <code>requestAnimationFrame</code> candlelight embers react gently to pointer movement and automatically pause off-screen via <code>IntersectionObserver</code>.</p>
+        </div>
+        <div class="box">
+          <h3>Digital Qalam Calligraphy Pad</h3>
+          <p>Pointer-event canvas calculates stroke velocity to vary nib thickness in real time—letting learners trace <em>Alif</em>, <em>Be</em>, <em>Jeem</em>, and <em>Qaaf</em> with Maroon, Ink, or Gold.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-note="Cover the complete EdTech learning workflow: discovery, course comparison, AI path builder, and gamified dashboard.">
+      <span class="kicker">06 • Interactive EdTech Workflows</span>
+      <h2>End-to-End Learner Journey</h2>
+      <div class="grid-3">
+        <div class="box">
+          <h3>Smart Discovery</h3>
+          <p>Instant live search across courses, poets, and essays; side-by-side course comparison; AI roadmap generator.</p>
+        </div>
+        <div class="box">
+          <h3>Interactive Engagement</h3>
+          <p>3-question Poet Personality Quiz, community discussion upvotes, Word of the Day audio cards, and sticky study notes.</p>
+        </div>
+        <div class="box">
+          <h3>Real PNG Certificates</h3>
+          <p>Learners customize their name and generate an instant downloadable high-res PNG certificate rendered on HTML5 Canvas.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-note="Highlight all the engineering refinements made: removing scroll-traps, replacing alert() with toasts, responsive grids, and accessibility.">
+      <span class="kicker">07 • Reliability, UX &amp; Responsiveness</span>
+      <h2>Built Flawless Across Every Screen</h2>
+      <div class="grid-2">
+        <div class="box">
+          <h3>UX &amp; Bug Fixes Applied</h3>
+          <ul class="clean">
+            <li><i class="fas fa-check"></i> Eliminated scroll-locking traps &amp; surprise full-screen overlays</li>
+            <li><i class="fas fa-check"></i> Replaced all blocking <code>alert()</code> popups with sleek Toast notifications</li>
+            <li><i class="fas fa-check"></i> Fixed broken modal targets, unclosed tags &amp; bespoke SVG artwork</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Accessibility &amp; Mobile First</h3>
+          <ul class="clean">
+            <li><i class="fas fa-check"></i> Fluid <code>clamp()</code> typography &amp; responsive mobile drawer</li>
+            <li><i class="fas fa-check"></i> High Contrast, Large Text, Focus Mode &amp; Keyboard Escape support</li>
+            <li><i class="fas fa-check"></i> Respects <code>prefers-reduced-motion</code> across all animations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-note="Connect the implementation back to CCW332 Web Development / EdTech showcase goals.">
+      <span class="kicker">08 • CCW332 &amp; Deployment Pipeline</span>
+      <h2>Production Ready on GitHub Pages</h2>
+      <div class="grid-3">
+        <div class="box"><h3>SEO &amp; OpenGraph</h3><p>Canonical tags, structured metadata, and semantic HTML5 landmarks.</p></div>
+        <div class="box"><h3>Offline PWA</h3><p><code>manifest.webmanifest</code> + Service Worker caching core assets.</p></div>
+        <div class="box"><h3>Zero-Build Deploy</h3><p>Continuous live delivery via GitHub Pages on <code>main</code> branch.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 10 -->
+    <section class="slide" data-note="Invite questions and jump directly to the live website to demo the Qalam Studio, 3D Book, and Mushaira mode.">
+      <span class="kicker">09 • Live Demonstration</span>
+      <div class="urdu" lang="ur">شکریہ — آداب</div>
+      <h1>Thank You &amp; Live Demo</h1>
+      <p style="color: var(--muted); margin-top: 0.75rem; max-width: 60ch;">
+        Explore the live platform, turn pages inside the 3D Diwan-e-Khas, trace Nastaliq ink, and listen to the Raag soundscape.
+      </p>
+      <div style="display: flex; gap: 0.85rem; margin-top: 1.75rem; flex-wrap: wrap;">
+        <a href="index.html" class="pill-btn primary" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+          <i class="fas fa-rocket"></i> Launch Rekhta Learning
+        </a>
+        <a href="https://github.com/SaqibAhmadBhat/rekhta-website" target="_blank" rel="noopener" class="pill-btn" style="padding: 0.75rem 1.5rem; font-size: 1rem;">
+          <i class="fab fa-github"></i> GitHub Repository
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="notes-bar" id="notesBar">
+    <strong><i class="fas fa-microphone-alt"></i> Speaker Note:</strong> <span id="notesText"></span>
+  </div>
+
+  <footer class="controls">
+    <button class="pill-btn" onclick="moveSlide(-1)"><i class="fas fa-arrow-left"></i> Prev</button>
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <div class="dots" id="slideDots"></div>
+      <span id="slideCounter" style="font-size: 0.85rem; color: var(--muted);">1 / 10</span>
+    </div>
+    <button class="pill-btn primary" onclick="moveSlide(1)">Next <i class="fas fa-arrow-right"></i></button>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsBox = document.getElementById('slideDots');
+    const progressFill = document.getElementById('progressFill');
+    const counter = document.getElementById('slideCounter');
+    const notesBar = document.getElementById('notesBar');
+    const notesText = document.getElementById('notesText');
+    let current = 0;
+
+    dotsBox.innerHTML = slides.map((_, i) =>
+      `<button class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+    ).join('');
+
+    function renderSlide() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      Array.from(dotsBox.children).forEach((d, i) => d.classList.toggle('active', i === current));
+      progressFill.style.width = `${((current + 1) / slides.length) * 100}%`;
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      notesText.textContent = slides[current].dataset.note || '';
+    }
+
+    function moveSlide(delta) {
+      current = Math.max(0, Math.min(slides.length - 1, current + delta));
+      renderSlide();
+    }
+
+    function goToSlide(idx) {
+      current = idx;
+      renderSlide();
+    }
+
+    function toggleNotes() {
+      notesBar.classList.toggle('open');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); moveSlide(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); moveSlide(-1); }
+      if (e.key.toLowerCase() === 's') toggleNotes();
+      if (e.key.toLowerCase() === 'f') toggleFullscreen();
+    });
+
+    let touchX = 0;
+    document.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      const diff = e.changedTouches[0].screenX - touchX;
+      if (Math.abs(diff) > 50) moveSlide(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    renderSlide();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "Rekhta Learning — Urdu Language & Poetry",
+  "short_name": "Rekhta Learning",
+  "description": "Immersive Urdu language, Nastaliq calligraphy, and classical poetry learning platform.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFCF5",
+  "theme_color": "#8B2C2D"
+}
